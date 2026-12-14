@@ -7,7 +7,7 @@
     <div class="flex items-center justify-between">
         <div>
             <h1 class="text-2xl font-bold text-gray-800">Projects</h1>
-            <p class="text-sm text-gray-500">Kelola portofolio proyek yang akan ditampilkan di website.</p>
+            <p class="text-sm text-gray-500">Kelola proyek yang akan ditampilkan di website.</p>
         </div>
         <a href="{{ route('staff.project.create') }}" class="flex items-center gap-2 px-4 py-2 bg-royal-blue text-white rounded-lg hover:bg-royal-blue/90 transition-all shadow-lg">
             <i data-lucide="plus" class="w-4 h-4"></i>

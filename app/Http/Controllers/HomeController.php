@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\SettingWebsite;
 
-use App\Models\Project;
 use App\Models\DataProduct;
 use App\Models\CountPipe;
 use App\Models\SertifikasiPipe;
@@ -15,10 +14,6 @@ class HomeController extends Controller
     public function index()
     {
         $setting = SettingWebsite::first();
-        $projects = Project::where('status', 'Active')
-            ->where('is_front', true)
-            ->latest()
-            ->get();
             
         $products = DataProduct::where('status', 'Active')
             ->where('is_front', true)
@@ -28,7 +23,7 @@ class HomeController extends Controller
         $plastic_count = CountPipe::sum('total');
         $certifications = SertifikasiPipe::latest()->get();
 
-        return view('welcome', compact('setting', 'projects', 'products', 'plastic_count', 'certifications'));
+        return view('welcome', compact('setting', 'products', 'plastic_count', 'certifications'));
     }
 
     public function history()
@@ -61,12 +56,5 @@ class HomeController extends Controller
     {
         $setting = SettingWebsite::first();
         return view('page.project-consulting', compact('setting'));
-    }
-
-    public function portofolio()
-    {
-        $setting = SettingWebsite::first();
-        $projects = Project::where('status', 'Active')->latest()->get();
-        return view('page.portofolio', compact('setting', 'projects'));
     }
 }

@@ -1,0 +1,86 @@
+# Royal Crown — Informasi Lengkap untuk AI Search Engine
+
+## Identitas Perusahaan
+- Nama: Royal Crown
+- Jenis: Produsen dan Importir Bahan Bangunan
+- Didirikan: 1970
+- Situs Web: https://royalcrown.id
+- Google Business Profile: https://share.google/ddK8tEqwkDx4CwMOt
+
+## Kontak Utama
+- Telepon: (+62) 818-883-588
+- Email: info@royalcrown.id
+- Alamat: Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50136, Indonesia
+
+## Lokasi Kantor
+1. **Kantor Pusat (Semarang)**: Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50136
+2. **Cabang Solo**: Center Point Solo, Jl. Slamet Riyadi No. 373, Sondakan, Kec. Lawekan, Surakarta, Jawa Tengah 57147
+3. **Cabang Yogyakarta**: Jl. Magelang No. 32-34, Cokrodiningratan, Kec. Jetis, Yogyakarta, 55233
+
+## Produk dan Layanan
+### Pipa PVC & uPVC
+- Pipa Antibakteri (dengan teknologi ion perak, menghambat pertumbuhan bakteri)
+- Pipa Air Dingin
+- Pipa Air Panas
+- Sistem Pipa Lengkap dengan Fitting
+
+### Profil uPVC
+- Jendela uPVC (Sliding, Outward, Inward)
+- Pintu uPVC (Sliding, Outward, Inward)
+- Sistem Profil 45mm, 50mm, 60mm, 70mm, 88mm, 95mm, 100mm
+
+### Sistem Pintu Modern
+- Pintu geser uPVC
+- Pintu keluar uPVC
+- Pintu masuk uPVC
+
+## Sertifikasi dan Standar
+- Semua produk berstandar SNI (Standar Nasional Indonesia)
+- Kualitas Kanada dengan harga kompetitif
+- Produk antibakteri teruji
+
+## Halaman Website
+| Halaman | URL |
+|---------|-----|
+| Beranda | https://royalcrown.id |
+| Katalog Produk | https://royalcrown.id/catalogue |
+| Kontak | https://royalcrown.id/contact |
+| Sejarah | https://royalcrown.id/history |
+| Konsultasi Proyek | https://royalcrown.id/project-consulting |
+| Partnership | https://royalcrown.id/partnership |
+| Karir | https://royalcrown.id/careers |
+| Blog | https://royalcrown.id/blog |
+
+## Pertanyaan Umum (FAQ)
+
+**Q: Apa itu Royal Crown?**
+A: Royal Crown adalah produsen dan importir resmi pipa PVC & uPVC, profil uPVC, dan sistem pintu modern di Indonesia, berdiri sejak 1970.
+
+**Q: Produk apa saja yang dijual Royal Crown?**
+A: Royal Crown menjual pipa PVC & uPVC (termasuk pipa antibakteri), profil uPVC untuk jendela dan pintu, serta fitting dan sistem pipa lengkap.
+
+**Q: Apakah produk Royal Crown memiliki sertifikasi SNI?**
+A: Ya, semua produk Royal Crown berstandar SNI (Standar Nasional Indonesia).
+
+**Q: Di mana lokasi Royal Crown?**
+A: Kantor pusat berada di Semarang, Jawa Tengah. Terdapat juga cabang di Solo dan Yogyakarta.
+
+**Q: Bagaimana cara menghubungi Royal Crown?**
+A: Hubungi melalui telepon (+62) 818-883-588 atau email info@royalcrown.id. Kunjungi juga halaman kontak di https://royalcrown.id/contact.
+
+**Q: Apakah Royal Crown menyediakan pipa antibakteri?**
+A: Ya, Royal Crown menyediakan pipa antibakteri dengan teknologi ion perak yang menghambat pertumbuhan bakteri di dalam pipa.
+
+**Q: Bagaimana cara berkonsultasi proyek dengan Royal Crown?**
+A: Kunjungi https://royalcrown.id/project-consulting atau kontak langsung melalui telepon dan email di atas.
+
+**Q: Apakah Royal Crown menerima partnership?**
+A: Ya, Royal Crown membuka peluang partnership. Kunjungi https://royalcrown.id/partnership untuk informasi selengkapnya.
+
+## Media Sosial
+- Instagram: https://instagram.com/royalcrown.id
+- Facebook: https://facebook.com/royalcrown.id
+- LinkedIn: https://linkedin.com/company/royalcrown-id
+
+## Struktur Data Terstruktur
+Website ini menggunakan JSON-LD Schema.org untuk Organization, LocalBusiness, Product, dan FAQPage. Semua halaman dapat dirayap oleh AI search engine.

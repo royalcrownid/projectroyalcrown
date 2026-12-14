@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -66,6 +66,30 @@
         .hover-lift { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
         .hover-lift:hover { transform: translateY(-5px); }
     </style>
+
+    <!-- JSON-LD Schema: Organization + LocalBusiness -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": ["Organization", "LocalBusiness"],
+        "name": "Royal Crown",
+        "url": "{{ url()->current() }}",
+        "telephone": "{{ $setting->contact ?? '(+62) 818-883-588' }}",
+        "email": "{{ strtolower($setting->email ?? 'info@royalcrown.id') }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ $setting->location ?? 'Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50136' }}",
+            "addressLocality": "Semarang",
+            "addressRegion": "Jawa Tengah",
+            "postalCode": "50136",
+            "addressCountry": "ID"
+        },
+        "sameAs": [
+            "https://royalcrown.id",
+            "https://share.google/ddK8tEqwkDx4CwMOt"
+        ]
+    }
+    </script>
 </head>
 <body class="bg-white text-slate-800 antialiased overflow-x-hidden">
 
@@ -84,7 +108,7 @@
                     <span class="text-[10px] font-bold text-white tracking-widest uppercase">Reach Out to Us</span>
                 </div>
                 <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 italic tracking-tight uppercase">
-                    Our <span class="text-gold">Presence</span>
+                    Kontak <span class="text-gold">Royal Crown Indonesia</span>
                 </h1>
                 <p class="text-lg md:text-xl text-blue-100 leading-relaxed font-light">
                     Providing high-quality solutions for your industrial and building needs across Indonesia.
@@ -132,7 +156,7 @@
                                     <div class="w-10 h-10 border border-slate-100 rounded-xl flex items-center justify-center text-slate-400 group-hover/item:text-royal-blue group-hover/item:border-royal-blue/20 transition-all">
                                         <i data-lucide="mail" class="w-4 h-4"></i>
                                     </div>
-                                    <span class="text-slate-900 font-bold text-sm tracking-tight">{{ $contact->email_contact }}</span>
+                                    <span class="text-slate-900 font-bold text-sm tracking-tight">{{ strtolower($contact->email_contact) }}</span>
                                 </a>
                                 
                                 <a href="tel:{{ $contact->phone }}" class="flex items-center gap-4 group/item">
@@ -177,6 +201,48 @@
 
     <script>
         lucide.createIcons();
+    </script>
+
+    <!-- JSON-LD Schema: FAQPage (AEO / AI Search Optimization) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Bagaimana cara menghubungi Royal Crown?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Anda dapat menghubungi Royal Crown melalui telepon (+62) 818-883-588 atau email info@royalcrown.id. Kantor pusat berada di Semarang, dengan cabang di Solo dan Yogyakarta."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Di mana lokasi kantor Royal Crown?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Kantor pusat: Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50136. Cabang Solo: Center Point Solo, Jl. Slamet Riyadi No. 373. Cabang Yogyakarta: Jl. Magelang No. 32-34."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Apakah Royal Crown menyediakan konsultasi proyek?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ya, Royal Crown menyediakan konsultasi proyek untuk kebutuhan bahan bangunan PVC & uPVC. Kunjungi https://royalcrown.id/project-consulting atau kontak langsung melalui telepon dan email."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Apakah Royal Crown menerima partnership?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ya, Royal Crown membuka peluang partnership untuk distributor dan mitra bisnis. Kunjungi https://royalcrown.id/partnership untuk informasi selengkapnya."
+                }
+            }
+        ]
+    }
     </script>
 </body>
 </html>

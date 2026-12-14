@@ -4,10 +4,11 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\DataProduct;
+use App\Rules\SafeFilePath;
+use App\Support\HtmlSanitizer;
+use App\Support\SafePath;
+use App\Support\Slug;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class DataProductController extends Controller
 {
@@ -26,13 +27,13 @@ class DataProductController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'image' => 'required|string',
+            'image' => ['required', 'string', new SafeFilePath()],
             'type' => 'required|in:Pipe,Profile,System',
             'colour' => 'required|string|max:255',
             'product_detail' => 'required|string',
             'status' => 'required|in:Active,Not-Active',
             'gallery' => 'nullable|array',
-            'gallery.*' => 'nullable|string',
+            'gallery.*' => ['nullable', 'string', new SafeFilePath()],
         ]);
 
         $imagePath = $request->image;
@@ -40,14 +41,14 @@ class DataProductController extends Controller
 
         DataProduct::create([
             'name' => $request->name,
-            'slug' => Str::slug($request->name) . '-' . time(),
+            'slug' => Slug::unique(DataProduct::class, $request->name),
             'image_path' => $imagePath,
             'type' => $request->type,
             'model' => $request->model,
             'material' => $request->material,
             'purpose' => $request->purpose,
             'colour' => $request->colour,
-            'product_detail' => $request->product_detail,
+            'product_detail' => HtmlSanitizer::clean($request->product_detail),
             'is_front' => $request->has('is_front'),
             'status' => $request->status,
             'image_gallery' => $gallery,
@@ -65,34 +66,34 @@ class DataProductController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'image' => 'nullable|string',
+            'image' => ['nullable', 'string', new SafeFilePath()],
             'type' => 'required|in:Pipe,Profile,System',
             'colour' => 'required|string|max:255',
             'product_detail' => 'required|string',
             'status' => 'required|in:Active,Not-Active',
             'gallery' => 'nullable|array',
-            'gallery.*' => 'nullable|string',
+            'gallery.*' => ['nullable', 'string', new SafeFilePath()],
         ]);
 
-        $imagePath = $request->image;
+        // Keep the existing image when the update form leaves it empty.
+        $imagePath = $request->filled('image') ? $request->image : $produk->image_path;
+
         if ($imagePath != $produk->image_path) {
-            if ($produk->image_path && !str_starts_with($produk->image_path, 'http') && File::exists(public_path($produk->image_path))) {
-                File::delete(public_path($produk->image_path));
-            }
+            SafePath::deletePublicFile($produk->image_path);
         }
 
         $gallery = $request->gallery ?? [];
 
         $produk->update([
             'name' => $request->name,
-            'slug' => Str::slug($request->name) . '-' . $produk->id,
+            'slug' => Slug::unique(DataProduct::class, $request->name, $produk->id),
             'image_path' => $imagePath,
             'type' => $request->type,
             'model' => $request->model,
             'material' => $request->material,
             'purpose' => $request->purpose,
             'colour' => $request->colour,
-            'product_detail' => $request->product_detail,
+            'product_detail' => HtmlSanitizer::clean($request->product_detail),
             'is_front' => $request->has('is_front'),
             'status' => $request->status,
             'image_gallery' => $gallery,
@@ -103,14 +104,11 @@ class DataProductController extends Controller
 
     public function destroy(DataProduct $produk)
     {
-        if ($produk->image_path && !str_starts_with($produk->image_path, 'http') && File::exists(public_path($produk->image_path))) {
-            File::delete(public_path($produk->image_path));
-        }
+        SafePath::deletePublicFile($produk->image_path);
+
         if ($produk->image_gallery) {
             foreach ($produk->image_gallery as $file) {
-                if ($file && !str_starts_with($file, 'http') && File::exists(public_path($file))) {
-                    File::delete(public_path($file));
-                }
+                SafePath::deletePublicFile($file);
             }
         }
         $produk->delete();

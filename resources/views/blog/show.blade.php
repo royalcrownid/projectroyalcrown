@@ -202,7 +202,7 @@
 
                         <!-- Main Body -->
                         <div class="prose max-w-none text-gray-700">
-                            {!! $post->content !!}
+                            {!! \App\Support\HtmlSanitizer::clean($post->content) !!}
                         </div>
 
                         <!-- Share / Tags (Bottom) -->

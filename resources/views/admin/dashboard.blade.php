@@ -364,10 +364,10 @@
         new Chart(ctx, {
             type: 'line',
             data: {
-                labels: {!! json_encode($chart_labels) !!},
+                labels: @json($chart_labels),
                 datasets: [{
                     label: 'Page Views',
-                    data: {!! json_encode($chart_values) !!},
+                    data: @json($chart_values),
                     borderColor: '#004386',
                     borderWidth: 3,
                     backgroundColor: gradient,

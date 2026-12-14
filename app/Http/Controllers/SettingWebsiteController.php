@@ -49,7 +49,7 @@ class SettingWebsiteController extends Controller
             }
         } catch (\Exception $e) {
             Log::error('Setting Save Error: ' . $e->getMessage());
-            return redirect()->back()->withInput()->with('error', 'Failed to save settings: ' . $e->getMessage());
+            return redirect()->back()->withInput()->with('error', 'Failed to save settings. Please try again.');
         }
 
         return redirect()->route('settings.index')->with('success', 'Website settings updated successfully.');

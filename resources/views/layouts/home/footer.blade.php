@@ -34,7 +34,6 @@
                 <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm font-medium text-blue-100/70">
                     <ul class="space-y-3">
                         <li><a href="{{ route('page.catalogue') }}" class="hover:text-white transition-colors">Products</a></li>
-                        <li><a href="{{ route('page.portofolio') }}" class="hover:text-white transition-colors">Project</a></li>
                         <li><a href="{{ route('page.blog') }}" class="hover:text-white transition-colors">Blog</a></li>
                     </ul>
                     <ul class="space-y-3">
@@ -62,7 +61,11 @@
                     </li>
                     <li class="flex items-center gap-3">
                         <i data-lucide="mail" class="w-5 h-5 text-blue-200 shrink-0"></i>
-                        <span>{{ $setting->email ?? 'info@royalcrown.id' }}</span>
+                        <span>{{ strtolower($setting->email ?? 'info@royalcrown.id') }}</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-blue-200 shrink-0 mt-0.5"></i>
+                        <a href="https://share.google/ddK8tEqwkDx4CwMOt" target="_blank" class="text-gold hover:text-white transition-colors">Google Business Profile</a>
                     </li>
                 </ul>
             </div>

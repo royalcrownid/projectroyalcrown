@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\ArticlePost;
+use App\Rules\SafeFilePath;
+use App\Support\HtmlSanitizer;
+use App\Support\SafePath;
+use App\Support\Slug;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class ArticlePostController extends Controller
 {
@@ -28,14 +31,14 @@ class ArticlePostController extends Controller
             'id_category' => 'required|exists:categories,id',
             'content' => 'required',
             'status' => 'required|in:Active,Not-Active',
-            'banner_image' => 'nullable|string',
+            'banner_image' => ['nullable', 'string', new SafeFilePath()],
         ]);
 
         $data = [
             'title' => $request->title,
-            'slug' => \Illuminate\Support\Str::slug($request->title),
+            'slug' => Slug::unique(ArticlePost::class, $request->title),
             'id_category' => $request->id_category,
-            'content' => $request->content,
+            'content' => HtmlSanitizer::clean($request->content),
             'short_desc' => $request->short_desc,
             'seo_title' => $request->seo_title,
             'status' => $request->status,
@@ -60,14 +63,14 @@ class ArticlePostController extends Controller
             'id_category' => 'required|exists:categories,id',
             'content' => 'required',
             'status' => 'required|in:Active,Not-Active',
-            'banner_image' => 'nullable|string',
+            'banner_image' => ['nullable', 'string', new SafeFilePath()],
         ]);
 
         $data = [
             'title' => $request->title,
-            'slug' => \Illuminate\Support\Str::slug($request->title),
+            'slug' => Slug::unique(ArticlePost::class, $request->title, $article->id),
             'id_category' => $request->id_category,
-            'content' => $request->content,
+            'content' => HtmlSanitizer::clean($request->content),
             'short_desc' => $request->short_desc,
             'seo_title' => $request->seo_title,
             'status' => $request->status,
@@ -76,9 +79,7 @@ class ArticlePostController extends Controller
 
         // Delete old local image if it was replaced and was local
         if ($request->banner_image != $article->banner_image) {
-            if ($article->banner_image && !str_starts_with($article->banner_image, 'http') && File::exists(public_path($article->banner_image))) {
-                File::delete(public_path($article->banner_image));
-            }
+            SafePath::deletePublicFile($article->banner_image);
         }
 
         $article->update($data);
@@ -88,9 +89,7 @@ class ArticlePostController extends Controller
 
     public function destroy(ArticlePost $article)
     {
-        if ($article->banner_image && !str_starts_with($article->banner_image, 'http') && File::exists(public_path($article->banner_image))) {
-            File::delete(public_path($article->banner_image));
-        }
+        SafePath::deletePublicFile($article->banner_image);
         $article->delete();
         return redirect()->route('staff.blog.article.index')->with('success', 'Article deleted successfully.');
     }

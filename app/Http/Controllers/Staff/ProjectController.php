@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Rules\SafeFilePath;
+use App\Support\SafePath;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class ProjectController extends Controller
 {
@@ -25,7 +25,7 @@ class ProjectController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'image' => 'nullable|string',
+            'image' => ['nullable', 'string', new SafeFilePath()],
             'status' => 'required|in:Active,Not-Active',
         ]);
 
@@ -50,15 +50,13 @@ class ProjectController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'image' => 'nullable|string',
+            'image' => ['nullable', 'string', new SafeFilePath()],
             'status' => 'required|in:Active,Not-Active',
         ]);
 
         $imagePath = $request->image;
         if ($imagePath != $project->image_path) {
-            if ($project->image_path && !str_starts_with($project->image_path, 'http') && File::exists(public_path($project->image_path))) {
-                File::delete(public_path($project->image_path));
-            }
+            SafePath::deletePublicFile($project->image_path);
         }
 
         $project->update([
@@ -73,9 +71,7 @@ class ProjectController extends Controller
 
     public function destroy(Project $project)
     {
-        if ($project->image_path && !str_starts_with($project->image_path, 'http') && File::exists(public_path($project->image_path))) {
-            File::delete(public_path($project->image_path));
-        }
+        SafePath::deletePublicFile($project->image_path);
         $project->delete();
 
         return redirect()->route('staff.project.index')->with('success', 'Proyek berhasil dihapus.');

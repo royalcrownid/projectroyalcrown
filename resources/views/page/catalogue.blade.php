@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalok UPVC | Pipa | Profile | Sistem - Royal Crown</title>
+    <title>Katalog UPVC | Pipa | Profile | Sistem - Royal Crown</title>
     
     <meta name="description" content="Explore Royal Crown's complete product catalogue: anti-bacterial PVC/uPVC pipes, premium uPVC profiles, and innovative plumbing systems for your construction solutions.">
     <meta name="keywords" content="Pipe Catalogue, uPVC Products, Anti-Bacterial Pipe, Royal Crown Catalogue, Construction Materials, SNI PVC Pipe">
@@ -12,14 +12,14 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="Katalok UPVC | Pipa | Profile | Sistem - Royal Crown">
+    <meta property="og:title" content="Katalog UPVC | Pipa | Profile | Sistem - Royal Crown">
     <meta property="og:description" content="Explore Royal Crown's complete product catalogue: anti-bacterial PVC/uPVC pipes, premium uPVC profiles, and innovative plumbing systems for your construction solutions.">
     <meta property="og:image" content="{{ asset('seo/pixel.png') }}">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="Katalok UPVC | Pipa | Profile | Sistem - Royal Crown">
+    <meta property="twitter:title" content="Katalog UPVC | Pipa | Profile | Sistem - Royal Crown">
     <meta property="twitter:description" content="Explore Royal Crown's complete product catalogue: anti-bacterial PVC/uPVC pipes, premium uPVC profiles, and innovative plumbing systems for your construction solutions.">
     <meta property="twitter:image" content="{{ asset('seo/pixel.png') }}">
 
@@ -106,8 +106,8 @@
                     <span class="text-xs font-medium text-white tracking-wide uppercase">Product Catalogue</span>
                 </div>
                 <h1 class="text-4xl lg:text-6xl font-bold text-white leading-tight tracking-tight mb-6">
-                    Discover Our <br>
-                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Innovations</span>
+                    Katalog Produk <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">UPVC & PVC Indonesia</span>
                 </h1>
                 <p class="text-lg text-blue-100 mb-10 leading-relaxed font-light border-l-2 border-gold pl-6">
                     Explore our comprehensive range of high-quality building products designed for durability and excellence.

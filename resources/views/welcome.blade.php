@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PVC & uPVC Dengan Kualitas Kanada Harga Cina | Royal Crown</title>
     
-    <meta name="description" content="Royal Crown specializes in high-quality PVC and uPVC products, providing antibacterial pipes, uPVC profiles, and modern door systems that are strong and durable. With high production standards and competitive pricing, Royal Crown is the ideal solution for residential, commercial, and industrial construction needs.">
+    <meta name="description" content="Royal Crown: PVC & uPVC manufacturer Indonesia. Antibacterial pipes, uPVC profiles, and modern door systems - SNI quality at competitive prices for residential, commercial, industrial construction.">
     <meta name="keywords" content="PVC, u-PVC, Antibacterial Pipe, Antibacterial Piping, Profile, Door Systems, Affordable Pipes, Quality Pipes, Royal Crown, Pipe Manufacturer, u-PVC Indonesia, SNI PVC Pipe">
     <link rel="canonical" href="{{ url()->current() }}">
 
@@ -98,6 +98,30 @@
             transform: translateY(-4px);
         }
     </style>
+
+    <!-- JSON-LD Schema: Organization + LocalBusiness -->
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@type": ["Organization", "LocalBusiness"],
+        "name": "Royal Crown",
+        "url": "{{ url()->current() }}",
+        "telephone": "{{ $setting->contact ?? '(+62) 818-883-588' }}",
+        "email": "{{ strtolower($setting->email ?? 'info@royalcrown.id') }}",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "{{ $setting->location ?? 'Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50136' }}",
+            "addressLocality": "Semarang",
+            "addressRegion": "Jawa Tengah",
+            "postalCode": "50136",
+            "addressCountry": "ID"
+        },
+        "sameAs": [
+            "https://royalcrown.id",
+            "https://share.google/ddK8tEqwkDx4CwMOt"
+        ]
+    }
+    </script>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 
@@ -136,54 +160,39 @@
         </div>
     </header>
 
-    <!-- Projects / Portfolio Section -->
-    <section id="portfolio" class="py-24 bg-white overflow-hidden">
+    <!-- Why Choose Royal Crown - Keyword-Rich Content -->
+    <section class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
-                <div class="max-w-2xl">
-                    <h2 class="text-royal-blue text-sm font-bold tracking-widest uppercase mb-3">Portfolio</h2>
-                    <h3 class="text-4xl lg:text-5xl font-bold text-slate-800 leading-tight">Featured Projects</h3>
-                    <p class="text-slate-600 mt-4 leading-relaxed text-lg border-l-4 border-gold pl-6">
-                        Explore various flagship construction and infrastructure projects that trust Royal Crown's high-quality solutions for maximum durability.
-                    </p>
-                </div>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="{{ route('page.portofolio') }}" class="inline-flex items-center gap-2 px-6 py-3 bg-royal-blue text-white font-semibold rounded-lg hover:bg-royal-dark transition-all shadow-lg">
-                        All Projects <i data-lucide="layout-grid" class="w-4 h-4"></i>
-                    </a>
-                </div>
+            <div class="text-center mb-16">
+                <h2 class="text-royal-blue text-sm font-bold tracking-widest uppercase mb-3">Tentang Kami</h2>
+                <h3 class="text-4xl font-bold text-slate-800 leading-tight">Royal Crown — Produsen PVC & uPVC Terpercaya Indonesia</h3>
+                <p class="mt-6 text-slate-600 text-lg max-w-3xl mx-auto leading-relaxed">
+                    Royal Crown adalah produsen dan importir resmi pipa <strong>PVC</strong>, <strong>uPVC</strong>, profil <strong>uPVC</strong>, dan sistem pintu modern yang hadir dengan kualitas Kanada dengan harga kompetitif. Kami menyediakan <strong>pipa antibakteri</strong> dengan teknologi ion perak yang menghambat pertumbuhan bakteri, cocok untuk kebutuhan konstruksi perumahan, komersial, dan industri di seluruh Indonesia. Semua produk kami berstandar <strong>SNI</strong> dengan daya tahan tinggi, produksi terstandar, dan harga pabrik yang terjangkau. Dengan lebih dari 50 tahun pengalaman sejak 1970, Royal Crown menjadi solusi ideal untuk proyek bangunan Anda — mulai dari sistem pipalan, saluran air, hingga profil pintu dan jendela uPVC yang tahan lama dan ramah lingkungan.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                @forelse($projects as $project)
-                    <div class="group relative bg-slate-200 rounded-3xl overflow-hidden aspect-[4/5] md:aspect-[3/4] shadow-sm hover:shadow-2xl transition-all duration-700">
-                        @if($project->image_path)
-                            <img src="{{ str_starts_with($project->image_path, 'http') ? $project->image_path : asset('storage/' . $project->image_path) }}" alt="{{ $project->name }}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
-                        @else
-                            <div class="absolute inset-0 flex items-center justify-center bg-royal-blue/5">
-                                <i data-lucide="image" class="w-12 h-12 text-royal-blue/20"></i>
-                            </div>
-                        @endif
-                        
-                        <!-- Overlay Gradient -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500"></div>
-                        
-                        <!-- Content -->
-                        <div class="absolute inset-0 p-8 flex flex-col justify-end transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
-                            <h4 class="text-2xl font-bold text-white mb-2 leading-tight">{{ $project->name }}</h4>
-                            <div class="w-12 h-1.5 bg-gold mb-2 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left"></div>
-                        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center">
+                    <div class="w-16 h-16 bg-royal-blue/10 text-royal-blue rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
                     </div>
-                @empty
-                    <!-- Empty State Placeholder -->
-                    <div class="col-span-full py-20 bg-slate-50 rounded-3xl border-2 border-dashed border-slate-200 text-center">
-                        <div class="w-16 h-16 bg-white rounded-2xl shadow-sm flex items-center justify-center mx-auto mb-4">
-                            <i data-lucide="layers" class="w-8 h-8 text-slate-300"></i>
-                        </div>
-                        <h4 class="text-xl font-bold text-slate-400">No Featured Portfolio Yet</h4>
-                        <p class="text-slate-400 max-w-sm mx-auto mt-2">Stay tuned for updates on our latest high-profile construction projects.</p>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Kualitas SNI</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Semua produk pipa PVC dan uPVC kami berstandar SNI Indonesia, terjamin daya tahan dan keamanan untuk konstruksi bangunan.</p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center">
+                    <div class="w-16 h-16 bg-green-100 text-green-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="droplets" class="w-8 h-8"></i>
                     </div>
-                @endforelse
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Pipa Antibakteri</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Teknologi ion perak dalam pipa antibakteri kami menghambat pertumbuhan bakteri, ideal untuk instalasi air bersih dan sanitasi.</p>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-center">
+                    <div class="w-16 h-16 bg-gold/10 text-gold rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="truck" class="w-8 h-8"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Harga Pabrik</h4>
+                    <p class="text-slate-600 text-sm leading-relaxed">Sebagai produsen dan importir langsung, kami menawarkan harga pabrik yang kompetitif tanpa mengorbankan kualitas produk.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -446,6 +455,64 @@
             };
             window.requestAnimationFrame(step);
         }
+    </script>
+
+    <!-- JSON-LD Schema: FAQPage (AEO / AI Search Optimization) -->
+    <script type="application/ld+json">
+    {
+        "@@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Apa itu Royal Crown?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Royal Crown adalah produsen dan importir resmi pipa PVC & uPVC, profil uPVC, dan sistem pintu modern di Indonesia. Berdiri sejak 1970 dengan kualitas Kanada dan harga kompetitif."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Produk apa saja yang dijual Royal Crown?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Royal Crown menjual pipa PVC & uPVC (termasuk pipa antibakteri, air dingin, air panas), profil uPVC untuk jendela dan pintu, fitting, dan sistem pipa lengkap untuk konstruksi perumahan, komersial, dan industri."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Apakah produk Royal Crown berstandar SNI?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ya, semua produk Royal Crown berstandar SNI (Standar Nasional Indonesia) dengan kualitas terjamin dan daya tahan tinggi."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Di mana lokasi Royal Crown?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Kantor pusat Royal Crown berada di Jl. Ki Mangunsarkoro No.36, Karangkidul, Kec. Semarang Tengah, Kota Semarang, Jawa Tengah 50136, Indonesia. Terdapat juga cabang di Solo dan Yogyakarta."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Bagaimana cara menghubungi Royal Crown?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Anda dapat menghubungi Royal Crown melalui telepon (+62) 818-883-588 atau email info@royalcrown.id. Kunjungi halaman kontak di https://royalcrown.id/contact untuk detail lengkap."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Apakah Royal Crown menyediakan pipa antibakteri?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Ya, Royal Crown menyediakan pipa antibakteri dengan teknologi ion perak yang menghambat pertumbuhan bakteri di dalam pipa, ideal untuk instalasi air bersih dan sanitasi."
+                }
+            }
+        ]
+    }
     </script>
 </body>
 </html>

@@ -28,10 +28,15 @@ class ContactMail extends Mailable
      */
     public function envelope(): Envelope
     {
+        // Always send from the application's own verified address; the
+        // visitor's address belongs in Reply-To only (prevents spoofing and
+        // SPF/DKIM failures).
+        $subject = trim(preg_replace('/[\r\n]+/', ' ', (string) ($this->data['subject'] ?? 'No Subject')));
+
         return new Envelope(
-            from: $this->data['email'],
+            from: config('mail.from.address'),
             replyTo: [$this->data['email']],
-            subject: 'New Website Inquiry: ' . ($this->data['subject'] ?? 'No Subject'),
+            subject: 'New Website Inquiry: ' . $subject,
         );
     }
 

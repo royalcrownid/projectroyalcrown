@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -64,6 +64,33 @@
             }
         }
     </script>
+
+    <!-- JSON-LD Schema: Product -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "{{ $product->name }}",
+        "description": "{{ $product->meta_description ?? ($product->name . ' from Royal Crown Indonesia, high-quality construction material solutions.') }}",
+        "brand": {
+            "@type": "Brand",
+            "name": "Royal Crown"
+        },
+        "category": "{{ $product->type ?? 'Building Material' }}",
+        "image": "{{ str_starts_with($product->image_path, 'http') ? $product->image_path : (isset($product->image_path) ? asset('storage/' . $product->image_path) : asset('seo/pixel.png')) }}",
+        "url": "{{ url()->current() }}",
+        "offers": {
+            "@type": "Offer",
+            "url": "{{ url()->current() }}",
+            "priceCurrency": "IDR",
+            "availability": "https://schema.org/InStock",
+            "seller": {
+                "@type": "Organization",
+                "name": "Royal Crown"
+            }
+        }
+    }
+    </script>
 </head>
 <body class="bg-white text-slate-800 antialiased">
 
@@ -113,7 +140,7 @@
                     </div>
 
                     <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed mb-10">
-                        {!! $product->product_detail !!}
+                        {!! \App\Support\HtmlSanitizer::clean($product->product_detail) !!}
                     </div>
 
                     <div class="flex flex-wrap gap-4">

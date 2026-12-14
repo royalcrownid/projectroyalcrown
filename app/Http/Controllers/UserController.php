@@ -81,6 +81,11 @@ class UserController extends Controller
             'password' => 'nullable|min:6',
         ]);
 
+        // Never allow the last remaining Admin to be demoted.
+        if ($user->level === 'Admin' && $request->level !== 'Admin' && User::where('level', 'Admin')->count() <= 1) {
+            return back()->withInput()->with('error', 'Cannot change the level of the last admin account.');
+        }
+
         $data = [
             'name' => $request->name,
             'email' => $request->email,
@@ -103,6 +108,15 @@ class UserController extends Controller
     public function destroy(string $id)
     {
         $user = User::findOrFail($id);
+
+        if ($user->id === auth()->id()) {
+            return back()->with('error', 'You cannot delete your own account.');
+        }
+
+        if ($user->level === 'Admin' && User::where('level', 'Admin')->count() <= 1) {
+            return back()->with('error', 'Cannot delete the last admin account.');
+        }
+
         $user->delete();
 
         return redirect()->route('users.index')->with('success', 'User deleted successfully.');

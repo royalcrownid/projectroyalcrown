@@ -51,7 +51,7 @@
                 <label class="block text-sm font-medium text-gray-700">Konten Artikel <span class="text-red-500">*</span></label>
                 <div class="bg-white border border-gray-300 rounded-lg overflow-hidden focus-within:ring-2 focus-within:ring-royal-blue/20 focus-within:border-royal-blue transition-all">
                     <div id="editor-container" class="h-96 text-base text-gray-800">
-                        {!! old('content') !!}
+                        {!! \App\Support\HtmlSanitizer::clean(old('content')) !!}
                     </div>
                 </div>
                 <input type="hidden" name="content" id="content">

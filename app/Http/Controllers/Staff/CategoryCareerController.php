@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\CategoryCareer;
+use App\Support\Slug;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
 
 class CategoryCareerController extends Controller
 {
@@ -29,7 +29,7 @@ class CategoryCareerController extends Controller
 
         CategoryCareer::create([
             'name' => $request->name,
-            'slug' => Str::slug($request->name),
+            'slug' => Slug::unique(CategoryCareer::class, $request->name),
             'status' => $request->status,
         ]);
 
@@ -50,7 +50,7 @@ class CategoryCareerController extends Controller
 
         $kategori_karir->update([
             'name' => $request->name,
-            'slug' => Str::slug($request->name),
+            'slug' => Slug::unique(CategoryCareer::class, $request->name, $kategori_karir->id),
             'status' => $request->status,
         ]);
 

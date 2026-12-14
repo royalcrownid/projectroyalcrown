@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\Category;
+use App\Support\Slug;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -28,7 +29,7 @@ class CategoryController extends Controller
 
         Category::create([
             'name' => $request->name,
-            'slug' => \Illuminate\Support\Str::slug($request->name),
+            'slug' => Slug::unique(Category::class, $request->name),
             'status' => $request->status,
         ]);
 
@@ -49,7 +50,7 @@ class CategoryController extends Controller
 
         $category->update([
             'name' => $request->name,
-            'slug' => \Illuminate\Support\Str::slug($request->name),
+            'slug' => Slug::unique(Category::class, $request->name, $category->id),
             'status' => $request->status,
         ]);
 
@@ -58,6 +59,10 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
+        if ($category->posts()->count() > 0) {
+            return back()->with('error', 'Kategori tidak bisa dihapus karena masih memiliki artikel terkait.');
+        }
+
         $category->delete();
         return redirect()->route('staff.blog.category.index')->with('success', 'Category deleted successfully.');
     }

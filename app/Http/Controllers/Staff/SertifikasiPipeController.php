@@ -4,9 +4,9 @@ namespace App\Http\Controllers\Staff;
 
 use App\Http\Controllers\Controller;
 use App\Models\SertifikasiPipe;
+use App\Rules\SafeFilePath;
+use App\Support\SafePath;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class SertifikasiPipeController extends Controller
 {
@@ -25,7 +25,7 @@ class SertifikasiPipeController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'icon' => 'required|string',
+            'icon' => ['required', 'string', new SafeFilePath()],
         ]);
 
         SertifikasiPipe::create([
@@ -45,16 +45,12 @@ class SertifikasiPipeController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'icon' => 'required|string',
+            'icon' => ['required', 'string', new SafeFilePath()],
         ]);
 
         $iconPath = $request->icon;
         if ($iconPath != $sertifikasi->icon_path) {
-            if ($sertifikasi->icon_path && !in_array($sertifikasi->icon_path, ['leaf', 'recycle', 'factory', 'sprout', 'droplet']) && !str_starts_with($sertifikasi->icon_path, 'http')) {
-                if (File::exists(public_path($sertifikasi->icon_path))) {
-                    File::delete(public_path($sertifikasi->icon_path));
-                }
-            }
+            SafePath::deletePublicFile($sertifikasi->icon_path);
         }
 
         $sertifikasi->update([
@@ -67,11 +63,7 @@ class SertifikasiPipeController extends Controller
 
     public function destroy(SertifikasiPipe $sertifikasi)
     {
-        if ($sertifikasi->icon_path && !in_array($sertifikasi->icon_path, ['leaf', 'recycle', 'factory', 'sprout', 'droplet']) && !str_starts_with($sertifikasi->icon_path, 'http')) {
-            if (File::exists(public_path($sertifikasi->icon_path))) {
-                File::delete(public_path($sertifikasi->icon_path));
-            }
-        }
+        SafePath::deletePublicFile($sertifikasi->icon_path);
         $sertifikasi->delete();
 
         return redirect()->route('staff.sertifikasi.index')->with('success', 'Sertifikasi berhasil dihapus.');

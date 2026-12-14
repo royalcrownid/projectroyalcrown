@@ -62,7 +62,7 @@ class SiteGeneratorController extends Controller
         }
 
         // 5. Tambahkan URL Dinamis: Blog Categories
-        $categories = \App\Models\Category::all();
+        $categories = \App\Models\Category::where('status', 'Active')->get();
         foreach ($categories as $category) {
             $urls[] = [
                 'loc' => route('blog.category', $category->slug),

@@ -5,10 +5,10 @@ namespace App\Http\Controllers\Staff;
 use App\Http\Controllers\Controller;
 use App\Models\CareerPost;
 use App\Models\CategoryCareer;
+use App\Rules\SafeFilePath;
+use App\Support\SafePath;
+use App\Support\Slug;
 use Illuminate\Http\Request;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Facades\Storage;
 
 class CareerPostController extends Controller
 {
@@ -29,7 +29,7 @@ class CareerPostController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'id_category_career' => 'required|exists:category_careers,id',
-            'banner_image' => 'nullable|string',
+            'banner_image' => ['nullable', 'string', new SafeFilePath()],
             'description' => 'required',
             'location' => 'nullable|string|max:255',
             'type' => 'nullable|string|max:255',
@@ -44,7 +44,7 @@ class CareerPostController extends Controller
 
         $data = [
             'name' => $request->name,
-            'slug' => Str::slug($request->name),
+            'slug' => Slug::unique(CareerPost::class, $request->name),
             'id_category_career' => $request->id_category_career,
             'decs' => [
                 'description' => $request->description,
@@ -79,7 +79,7 @@ class CareerPostController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'id_category_career' => 'required|exists:category_careers,id',
-            'banner_image' => 'nullable|string',
+            'banner_image' => ['nullable', 'string', new SafeFilePath()],
             'description' => 'required',
             'location' => 'nullable|string|max:255',
             'type' => 'nullable|string|max:255',
@@ -94,7 +94,7 @@ class CareerPostController extends Controller
 
         $data = [
             'name' => $request->name,
-            'slug' => Str::slug($request->name),
+            'slug' => Slug::unique(CareerPost::class, $request->name, $karir->id),
             'id_category_career' => $request->id_category_career,
             'decs' => [
                 'description' => $request->description,
@@ -115,9 +115,7 @@ class CareerPostController extends Controller
 
         // Delete old local image if it was replaced and was local
         if ($request->banner_image != $karir->banner_image) {
-            if ($karir->banner_image && !str_starts_with($karir->banner_image, 'http') && File::exists(public_path($karir->banner_image))) {
-                File::delete(public_path($karir->banner_image));
-            }
+            SafePath::deletePublicFile($karir->banner_image);
         }
 
         $karir->update($data);
@@ -127,9 +125,7 @@ class CareerPostController extends Controller
 
     public function destroy(CareerPost $karir)
     {
-        if ($karir->banner_image && !str_starts_with($karir->banner_image, 'http') && File::exists(public_path($karir->banner_image))) {
-            File::delete(public_path($karir->banner_image));
-        }
+        SafePath::deletePublicFile($karir->banner_image);
         $karir->delete();
 
         return redirect()->route('staff.karir.index')->with('success', 'Karir berhasil dihapus.');
