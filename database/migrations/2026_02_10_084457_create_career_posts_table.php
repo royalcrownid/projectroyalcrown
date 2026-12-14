@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('career_posts', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->unsignedBigInteger('id_category_career');
+            $table->string('banner_image')->nullable();
+            $table->string('slug')->unique();
+            $table->json('decs')->nullable(); // description
+            $table->json('contact')->nullable();
+            $table->date('expired')->nullable();
+            $table->enum('status', ['Active', 'Not-Active'])->default('Active');
+            $table->timestamps();
+
+            $table->foreign('id_category_career')->references('id')->on('category_careers')->onDelete('cascade');
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('career_posts');
+    }
+};
